@@ -122,6 +122,21 @@ p { margin: 0; }
 .btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
 .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
+.id { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.avatar { position: relative; width: 132px; height: 132px; flex: none; }
+.avatar img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.avatar::before {
+  content: ""; position: absolute; inset: -6px; background: linear-gradient(135deg, var(--orange), var(--yellow) 50%, var(--cyan));
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%); z-index: -1;
+}
+.avatar { isolation: isolate; }
+.job figure { margin: 0; }
+.job figcaption { font-size: 13px; color: var(--muted); padding: 8px 24px 14px; border-top: 1px solid var(--edge); }
+.job figure img { border-top: 2px solid var(--edge); }
+
 /* ---------- HUD monitor ---------- */
 .monitor { position: relative; background: var(--screen); padding: 10px; }
 .monitor::before, .monitor::after {
@@ -244,8 +259,13 @@ footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; c
 <div class="hero">
   <div class="wrap">
     <div>
-      <div class="tag">Unit profile · Ho Chi Minh City, Viet Nam</div>
-      <h1>Dinh Nhat <span>Truong</span></h1>
+      <div class="id">
+        <div class="avatar"><img src="media/avatar.jpg" alt="Dinh Nhat Truong at his desk, giving two thumbs up" width="480" height="480"></div>
+        <div>
+          <div class="tag">Unit profile · Ho Chi Minh City, Viet Nam</div>
+          <h1>Dinh Nhat <span>Truong</span></h1>
+        </div>
+      </div>
       <p class="role"><b>Reinforcement Learning Engineer</b> for humanoid and legged robots</p>
       <p class="lede">I train locomotion policies in simulation and take them to real robots: AMP-based humanoid walking, perceptive stair climbing, quadruped parkour, and the sim-to-sim and sim-to-real checks in between.</p>
       <dl class="status">
@@ -400,6 +420,10 @@ footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; c
             <li>Deployed and operated trained policies on real humanoid robots.</li>
           </ul>
         </div>
+        <figure>
+          <img src="media/vinrobotics_team.jpg" alt="The VinRobotics team posing with a humanoid robot in the lab" loading="lazy" width="1280" height="960">
+          <figcaption>The VinRobotics team with our humanoid. A few teammates are missing from this photo.</figcaption>
+        </figure>
       </article>
       <article class="job vnx">
         <div class="band"></div>
