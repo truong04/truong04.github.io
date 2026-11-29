@@ -193,6 +193,7 @@ footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; c
     <div class="brand"><i></i>DNT // ROBOT LEARNING</div>
     <nav class="nav" aria-label="Sections">
       <a href="#projects">Projects</a>
+      <a href="#multimodal">Vision + language</a>
       <a href="#experience">Experience</a>
       <a href="#awards">Awards</a>
       <a href="#contact">Contact</a>
@@ -283,6 +284,31 @@ footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; c
         <p>My final project for the ROS 2 Beginner course by Edouard Renard: a turtle chasing the other turtles. I used it to learn publishers and subscribers, topics, client-server services, custom messages, parameters, some C++, and how a real ROS 2 project is organized.</p>
         <p class="bug"><b>BUG LOG</b>The turtle kept spinning around its target because the velocity overshot, even after it reached the goal. I fixed it by slowing the command velocity as the turtle gets closer.</p>
         <div class="chips"><span class="chip">Topics</span><span class="chip">Services</span><span class="chip">Custom msgs</span><span class="chip c">Python + C++</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="multimodal">
+  <div class="wrap">
+    <div class="head">
+      <h2>Vision <em>+ language</em></h2>
+      <span class="tag">From multimodal retrieval to VLA</span>
+    </div>
+
+    <article class="project">
+      <div class="monitor">
+        <div class="bar"><span><b>CAM-05</b> · text → video search</span><span>2 min 19 s</span></div>
+        <video src="media/aic_search.mp4" poster="media/aic_search.jpg" controls muted loop playsinline preload="metadata" aria-label="Demo of a search page that finds news video keyframes from a Vietnamese text description"></video>
+      </div>
+      <div class="txt">
+        <div class="where">AI Challenge HCMC 2024 · SoICT 2024 paper</div>
+        <h3>Multimodal video event search</h3>
+        <p>Our team BrainyBots built a search engine over a large archive of news videos. You describe a scene in Vietnamese and it returns the matching keyframes. The search matches the description against the keyframes, and on-screen text from OCR and generated image captions narrow the results. In the demo, the query describes three cars and an airport sign, and "NANTES" filters by the text on the sign.</p>
+        <p>I fine-tuned PaddleOCR on the Vintext scene-text dataset, generated text descriptions of the keyframes, and wrote the pipeline that processes the keyframes at scale.</p>
+        <p class="credit">Linking images and language is also the first step of a VLA model, which adds actions on top. That is why I went on to try one below.</p>
+        <div class="chips"><span class="chip o">Vision-language</span><span class="chip">OCR</span><span class="chip">Image captioning</span><span class="chip c">LLM</span></div>
+        <p><a href="https://easychair.org/publications/preprint/dfqX/open" target="_blank" rel="noopener">Read the paper</a> · <a href="https://github.com/truong04/AIC_2024_BrainyBots" target="_blank" rel="noopener">Code on GitHub</a> · Encouragement award, AI Challenge 2024</p>
       </div>
     </article>
 
