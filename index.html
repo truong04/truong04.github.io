@@ -318,15 +318,15 @@ footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; c
 
     <article class="project flip">
       <div class="monitor">
-        <div class="bar"><span><b>CAM-03</b> · quadruped · terrain scan</span><span>43 s</span></div>
-        <video src="media/parkour.mp4" poster="media/parkour.jpg" controls muted loop playsinline preload="metadata" aria-label="Quadruped robot crossing boxes and bumps with a terrain height scan"></video>
+        <div class="bar"><span><b>CAM-03</b> · quadruped · depth camera</span><span>43 s</span></div>
+        <video src="media/parkour.mp4" poster="media/parkour.jpg" controls muted loop playsinline preload="metadata" aria-label="Quadruped robot crossing boxes and bumps using its depth camera"></video>
       </div>
       <div class="txt">
         <div class="where">VNX Robotics · 2025 – 2026</div>
         <h3>Quadruped perception: parkour + gait control</h3>
-        <p>The goal was to give the VNX quadruped robot perception. Together with one other engineer, I reproduced Extreme Parkour and combined it with Walk These Ways, so the robot reads the terrain under it and still takes gait commands.</p>
+        <p>The goal was to give the VNX quadruped robot perception. Together with one other engineer, I reproduced Extreme Parkour and combined it with Walk These Ways, so the robot sees the terrain ahead with its depth camera and still follows gait commands.</p>
         <p>The work covered multi-module network design, reward shaping to remove conflicting objectives, and observation design for sim-to-real transfer.</p>
-        <div class="chips"><span class="chip o">Height scan</span><span class="chip">Parkour RL</span><span class="chip">Reward shaping</span><span class="chip c">Sim-to-real</span></div>
+        <div class="chips"><span class="chip o">Depth camera</span><span class="chip">Parkour RL</span><span class="chip">Reward shaping</span><span class="chip c">Sim-to-real</span></div>
         <p class="credit">Built on <a href="https://extreme-parkour.github.io/" target="_blank" rel="noopener">Extreme Parkour</a> (Cheng, Shi, Agarwal, Pathak, 2023) and <a href="https://gmargo11.github.io/walk-these-ways/" target="_blank" rel="noopener">Walk These Ways</a> (Margolis, Agrawal, 2022).</p>
       </div>
     </article>
