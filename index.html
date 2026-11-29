@@ -102,7 +102,9 @@ p { margin: 0; }
 
 /* ---------- hero ---------- */
 .hero { padding-block: 56px 48px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; align-items: center; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.hero .portrait { justify-self: end; width: 100%; max-width: 400px; }
+.monitor img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .hero h1 { font-size: clamp(44px, 7vw, 80px); font-weight: 700; letter-spacing: -0.01em; }
 .hero h1 span { color: var(--orange); }
 .role { font-family: var(--display); font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; margin-top: 14px; }
@@ -122,15 +124,6 @@ p { margin: 0; }
 .btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
 .btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-.id { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-.id { align-items: flex-end; }
-.avatar { position: relative; width: clamp(220px, 62%, 320px); flex: none; }
-.avatar img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border: 2px solid var(--edge); }
-.avatar::before, .avatar::after {
-  content: ""; position: absolute; width: 26px; height: 26px; border: 4px solid var(--orange); pointer-events: none;
-}
-.avatar::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
-.avatar::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
 .job figure { margin: 0; }
 .job figcaption { font-size: 13px; color: var(--muted); padding: 8px 24px 14px; border-top: 1px solid var(--edge); }
 .job figure img { border-top: 2px solid var(--edge); }
@@ -206,7 +199,7 @@ section { padding-block: 72px 24px; }
 .job h3 { font-size: 26px; }
 .job .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .job ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; }
-.job img { width: 100%; display: block; border-top: 2px solid var(--edge); }
+.job img { width: 100%; height: auto; display: block; border-top: 2px solid var(--edge); }
 .quote { font-size: 15px; color: var(--ink); background: var(--quote-bg); padding: 12px 14px; border-left: 4px solid var(--cyan); }
 
 /* ---------- specs ---------- */
@@ -230,6 +223,7 @@ footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; c
 @media (max-width: 860px) {
   .hero .wrap, .project, .project.flip, .xp, .specs { grid-template-columns: minmax(0, 1fr); }
   .project.flip .monitor { order: 0; }
+  .hero .portrait { order: -1; justify-self: start; max-width: 320px; }
   .clips { grid-template-columns: minmax(0, 1fr); max-width: 360px; }
   .side .top { grid-template-columns: minmax(0, 1fr); }
   .stamp { justify-self: start; }
@@ -257,13 +251,8 @@ footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; c
 <div class="hero">
   <div class="wrap">
     <div>
-      <div class="id">
-        <div class="avatar"><img src="media/avatar.jpg" alt="Dinh Nhat Truong at his desk, giving two thumbs up" width="640" height="800"></div>
-        <div>
-          <div class="tag">Unit profile · Ho Chi Minh City, Viet Nam</div>
-          <h1>Dinh Nhat <span>Truong</span></h1>
-        </div>
-      </div>
+      <div class="tag">Unit profile · Ho Chi Minh City, Viet Nam</div>
+      <h1>Dinh Nhat <span>Truong</span></h1>
       <p class="role"><b>Reinforcement Learning Engineer</b> for humanoid and legged robots</p>
       <p class="lede">I train locomotion policies in simulation and take them to real robots: AMP-based humanoid walking, perceptive stair climbing, quadruped parkour, and the sim-to-sim and sim-to-real checks in between.</p>
       <dl class="status">
@@ -277,9 +266,9 @@ footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; c
         <a class="btn" href="https://www.linkedin.com/in/%C4%91inh-tr%C6%B0%E1%BB%9Dng-b7315b226/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
-    <div class="monitor">
-      <div class="bar"><span><b>CAM-01</b> · humanoid · stairs</span><span class="rec">● REC</span></div>
-      <video src="media/gti.mp4" poster="media/gti.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Simulated humanoid robot climbing and descending stairs using its depth camera"></video>
+    <div class="monitor portrait">
+      <div class="bar"><span><b>CAM-01</b> · operator</span><span class="rec">● ONLINE</span></div>
+      <img src="media/avatar.jpg" alt="Dinh Nhat Truong at his desk, giving two thumbs up" width="640" height="800">
       <div class="scan"></div>
     </div>
   </div>
