@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a bright robot-lab blueprint. HUD-framed video "monitors", spec-sheet labels, one sweeping scan line in the hero. Light and dark themes. */
+/* Layout: a bright robot-lab blueprint. HUD-framed video "monitors", spec-sheet labels. Light and dark themes. */
 :root {
   --paper: #F6F9FF;
   --panel: #FFFFFF;
@@ -142,20 +142,6 @@ p { margin: 0; }
 }
 .monitor .bar b { color: var(--yellow); font-weight: 600; }
 .rec { color: var(--orange); }
-.scan { position: absolute; inset: 34px 10px 10px; overflow: hidden; pointer-events: none; }
-.scan::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 2px; top: 0;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-  box-shadow: 0 0 14px var(--cyan);
-  animation: sweep 4.5s linear infinite; opacity: .8;
-}
-@keyframes sweep { from { transform: translateY(0); } to { transform: translateY(560px); } }
-@media (prefers-reduced-motion: reduce) { .scan::after { animation: none; display: none; } }
-
-/* ---------- ticker ---------- */
-.ticker { background: var(--band); color: var(--on-band); border-block: 1px solid var(--edge); }
-.ticker .wrap { display: flex; gap: 28px; flex-wrap: wrap; justify-content: space-between; padding-block: 14px; font-family: var(--mono); font-size: 13px; }
-.ticker span b { color: var(--yellow); font-weight: 600; margin-right: 6px; }
 
 /* ---------- sections ---------- */
 section { padding-block: 72px 24px; }
@@ -269,17 +255,7 @@ footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; c
     <div class="monitor portrait">
       <div class="bar"><span><b>CAM-01</b> · operator</span><span class="rec">● ONLINE</span></div>
       <img src="media/avatar.jpg" alt="Dinh Nhat Truong at his desk, giving two thumbs up" width="640" height="800">
-      <div class="scan"></div>
     </div>
-  </div>
-</div>
-
-<div class="ticker">
-  <div class="wrap">
-    <span><b>NOW</b>VinRobotics · humanoid RL</span>
-    <span><b>BEFORE</b>VNX Robotics · quadruped RL</span>
-    <span><b>AWARD</b>1st rank · VLSP 2025</span>
-    <span><b>PAPER</b>SoICT 2024</span>
   </div>
 </div>
 
