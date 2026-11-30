@@ -5,465 +5,284 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Dinh Nhat Truong - reinforcement learning engineer for humanoid and legged robots.">
 <title>Dinh Nhat Truong · Robot Learning</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: a bright robot-lab blueprint. HUD-framed video "monitors", spec-sheet labels. Light and dark themes. */
+/* Layout: sticky profile sidebar on the left, one quiet reading column on the right. Minimal: type, hairlines, one accent. */
 :root {
-  --paper: #F6F9FF;
-  --panel: #FFFFFF;
-  --ink: #0F1D33;
-  --muted: #4E5D78;
-  --edge: #0F1D33;
-  --grid: rgba(37, 99, 235, 0.07);
-  --orange: #FF5A1F;
-  --cyan: #00A9CE;
-  --yellow: #FFC21A;
-  --blue: #2563EB;
-  --screen: #0F1D33;
-  --screen-fg: #9FB3D1;
-  --band: #0F1D33;
-  --on-band: #FFFFFF;
-  --on-accent: #0F1D33;
-  --chip-c: #00718A;
-  --chip-o: #C2410C;
-  --ok: #18A060;
-  --credit-bg: rgba(255, 194, 26, 0.12);
-  --quote-bg: rgba(0, 169, 206, 0.08);
-  --display: "Chakra Petch", "Rajdhani", "Segoe UI", system-ui, sans-serif;
-  --body: "Barlow", "Segoe UI", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --bg: #FBFBF9;
+  --surface: #F2F3EF;
+  --fg: #1C1F23;
+  --muted: #5F656D;
+  --line: #E1E3DD;
+  --accent: #C2410C;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0A1120; --panel: #111A2C; --ink: #E8EEFA; --muted: #A3B1CC; --edge: #34446A;
-    --grid: rgba(96, 165, 250, 0.07); --orange: #FF6B35; --cyan: #22D3EE; --yellow: #FFC93C; --blue: #7AB4FF;
-    --screen: #050A14; --screen-fg: #8FA3C4; --band: #050A14; --on-band: #E8EEFA; --on-accent: #0A1120;
-    --chip-c: #67E8F9; --chip-o: #FDBA74; --ok: #4ADE80;
-    --credit-bg: rgba(255, 201, 60, 0.10); --quote-bg: rgba(34, 211, 238, 0.08);
+    --bg: #131518; --surface: #1B1E22; --fg: #E7E8EA; --muted: #9BA1A9; --line: #2A2E34; --accent: #FB8A4C;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0A1120; --panel: #111A2C; --ink: #E8EEFA; --muted: #A3B1CC; --edge: #34446A;
-  --grid: rgba(96, 165, 250, 0.07); --orange: #FF6B35; --cyan: #22D3EE; --yellow: #FFC93C; --blue: #7AB4FF;
-  --screen: #050A14; --screen-fg: #8FA3C4; --band: #050A14; --on-band: #E8EEFA; --on-accent: #0A1120;
-  --chip-c: #67E8F9; --chip-o: #FDBA74; --ok: #4ADE80;
-  --credit-bg: rgba(255, 201, 60, 0.10); --quote-bg: rgba(34, 211, 238, 0.08);
+  --bg: #131518; --surface: #1B1E22; --fg: #E7E8EA; --muted: #9BA1A9; --line: #2A2E34; --accent: #FB8A4C;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body {
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 32px 32px;
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 17px;
-  line-height: 1.6;
-}
-a { color: var(--blue); text-underline-offset: 3px; }
-a:hover { color: var(--orange); }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-.wrap {
-  max-width: 1160px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.65; }
+img, video { max-width: 100%; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
 p { margin: 0; }
-.tag {
-  font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--muted);
+
+.page {
+  max-width: 1080px; margin: 0 auto;
+  padding-block: 56px 40px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px;
 }
 
-/* ---------- top bar ---------- */
-.topbar { border-bottom: 2px solid var(--edge); background: var(--panel); }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
-.brand { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
-.brand i { width: 14px; height: 14px; background: var(--orange); display: inline-block; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.nav { display: flex; gap: 18px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; }
-.nav a { color: var(--ink); text-decoration: none; }
-.nav a:hover { color: var(--orange); }
-
-.theme-btn {
-  font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
-  background: var(--panel); color: var(--ink); border: 1.5px solid var(--edge); padding: 6px 10px;
-  display: inline-flex; align-items: center; gap: 8px;
+/* ---------- sidebar ---------- */
+.side { position: sticky; top: 40px; align-self: start; display: grid; gap: 18px; }
+.photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 4px; }
+.name h1 { font-size: 26px; }
+.name .vi { font-family: var(--serif); font-size: 20px; color: var(--accent); margin-top: 2px; }
+.role { font-size: 14px; font-weight: 500; }
+.role span { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top: 4px; }
+.links, .toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.links a { color: var(--fg); }
+.links a:hover { color: var(--accent); }
+.links .cv a { color: var(--accent); font-weight: 500; }
+.toc { border-top: 1px solid var(--line); padding-top: 16px; }
+.toc a { color: var(--muted); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.toc a:hover { color: var(--fg); text-decoration: none; }
+.theme {
+  justify-self: start; font: inherit; font-size: 13px; color: var(--muted); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; cursor: pointer;
 }
-.theme-btn:hover { border-color: var(--orange); color: var(--orange); }
-.theme-btn .sw { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(90deg, var(--yellow) 50%, var(--screen) 50%); border: 1px solid var(--edge); }
-.right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.theme:hover { color: var(--fg); }
 
-/* ---------- hero ---------- */
-.hero { padding-block: 56px 48px; }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-.hero .portrait { justify-self: end; width: 100%; max-width: 400px; }
-.monitor img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.hero h1 { font-size: clamp(44px, 7vw, 80px); font-weight: 700; letter-spacing: -0.01em; }
-.hero h1 span { color: var(--orange); }
-.role { font-family: var(--display); font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; margin-top: 14px; }
-.role b { background: var(--yellow); color: var(--on-accent); padding: 0 6px; font-weight: 600; }
-.lede { margin-top: 18px; color: var(--muted); max-width: 52ch; }
-.status { margin-top: 26px; display: grid; gap: 8px; font-family: var(--mono); font-size: 13px; }
-.status div { display: flex; gap: 10px; align-items: baseline; }
-.status dt { color: var(--muted); min-width: 92px; }
-.status dd { margin: 0; }
-.dot { width: 9px; height: 9px; border-radius: 50%; background: #18B26B; box-shadow: 0 0 0 4px rgba(24,178,107,.18); display: inline-block; margin-right: 6px; }
-.cta { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
-.btn {
-  font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: 0.05em; text-transform: uppercase;
-  padding: 11px 18px; text-decoration: none; border: 2px solid var(--edge); color: var(--ink); background: var(--panel);
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+/* ---------- content ---------- */
+main { min-width: 0; display: grid; gap: 64px; }
+section { display: grid; gap: 20px; scroll-margin-top: 24px; }
+h2 { font-size: 26px; }
+.prose { display: grid; gap: 14px; max-width: 64ch; }
+.mark { color: var(--accent); font-weight: 500; }
+
+.project { display: grid; gap: 14px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+.project:last-child { border-bottom: 0; padding-bottom: 0; }
+.project video { width: 100%; display: block; border-radius: 4px; background: #000; }
+.project h3 { font-size: 21px; }
+.meta { font-size: 13px; color: var(--muted); }
+.project p { max-width: 68ch; }
+.credit { font-size: 14px; color: var(--muted); }
+.tags { font-size: 13px; color: var(--muted); }
+.bug { font-size: 15px; background: var(--surface); padding: 12px 14px; border-radius: 4px; }
+.bug b { font-weight: 600; }
+
+.clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.clips figure { margin: 0; display: grid; gap: 6px; align-content: start; }
+.clips video { aspect-ratio: 1; object-fit: cover; }
+.clips figcaption { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+.xp { display: grid; gap: 40px; }
+.job { display: grid; gap: 10px; }
+.job .head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.job h3 { font-size: 20px; }
+.job .when { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.job ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; max-width: 68ch; }
+.job figure { margin: 4px 0 0; display: grid; gap: 6px; max-width: 520px; }
+.job figure img { width: 100%; height: auto; display: block; border-radius: 4px; }
+.job figcaption { font-size: 13px; color: var(--muted); }
+.quote { border-left: 2px solid var(--accent); padding-left: 14px; color: var(--muted); font-size: 15px; max-width: 64ch; }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.list li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
+.yr { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+footer { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 18px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 820px) {
+  .page { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 28px 32px; }
+  .side { position: static; grid-template-columns: 140px minmax(0, 1fr); column-gap: 20px; row-gap: 12px; align-items: start; }
+  .photo { grid-row: span 2; }
+  .links, .theme { grid-column: 1 / -1; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .side nav { display: none; }
+  .clips { grid-template-columns: minmax(0, 1fr); max-width: 340px; }
 }
-.btn.primary { background: var(--orange); border-color: var(--orange); color: #fff; }
-.btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-
-.job figure { margin: 0; }
-.job figcaption { font-size: 13px; color: var(--muted); padding: 8px 24px 14px; border-top: 1px solid var(--edge); }
-.job figure img { border-top: 2px solid var(--edge); }
-
-/* ---------- HUD monitor ---------- */
-.monitor { position: relative; background: var(--screen); padding: 10px; }
-.monitor::before, .monitor::after {
-  content: ""; position: absolute; width: 28px; height: 28px; border: 4px solid var(--cyan); z-index: 2; pointer-events: none;
-}
-.monitor::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
-.monitor::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
-.monitor video { display: block; width: 100%; height: auto; background: #000; }
-.monitor .bar {
-  display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11px;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--screen-fg); padding: 2px 2px 8px;
-}
-.monitor .bar b { color: var(--yellow); font-weight: 600; }
-.rec { color: var(--orange); }
-
-/* ---------- sections ---------- */
-section { padding-block: 72px 24px; }
-.head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 34px; border-bottom: 2px solid var(--edge); padding-bottom: 12px; }
-.head h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 700; }
-.head h2 em { font-style: normal; color: var(--cyan); }
-
-.project { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: start; margin-bottom: 64px; }
-.project.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
-.project.flip .monitor { order: 2; }
-.project .txt { min-width: 0; display: grid; gap: 14px; }
-.project h3 { font-size: 28px; font-weight: 700; }
-.project .where { font-family: var(--mono); font-size: 13px; color: var(--orange); letter-spacing: .06em; text-transform: uppercase; }
-.project p { color: var(--muted); }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.chip { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border: 1.5px solid var(--edge); background: var(--panel); }
-.chip.c { border-color: var(--cyan); color: var(--chip-c); }
-.chip.o { border-color: var(--orange); color: var(--chip-o); }
-.credit { font-size: 14px; border-left: 4px solid var(--yellow); padding: 6px 0 6px 12px; background: var(--credit-bg); }
-.bug { font-size: 15px; border: 1.5px dashed var(--orange); padding: 12px 14px; background: var(--panel); }
-.bug b { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; color: var(--orange); display: block; margin-bottom: 4px; }
-
-/* ---------- side study ---------- */
-.side { background: var(--panel); border: 2px solid var(--edge); padding: 28px; display: grid; gap: 22px; }
-.side .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: start; }
-.side h3 { font-size: 26px; }
-.side p { color: var(--muted); max-width: 70ch; }
-.stamp { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .1em; color: var(--blue); border: 2px solid var(--blue); padding: 6px 10px; transform: rotate(3deg); white-space: nowrap; }
-.clips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.clip { margin: 0; display: grid; gap: 8px; }
-.clip video { width: 100%; aspect-ratio: 1; display: block; background: #000; border: 2px solid var(--edge); }
-.clip figcaption { font-size: 14px; color: var(--muted); line-height: 1.4; }
-.clip figcaption b { font-family: var(--mono); font-size: 11px; color: var(--ok); letter-spacing: .1em; display: block; }
-
-/* ---------- experience ---------- */
-.xp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.job { background: var(--panel); border: 2px solid var(--edge); display: grid; align-content: start; }
-.job .band { height: 8px; background: var(--orange); }
-.job.vnx .band { background: var(--cyan); }
-.job .in { padding: 22px 24px 24px; display: grid; gap: 12px; }
-.job h3 { font-size: 26px; }
-.job .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-.job ul { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; }
-.job img { width: 100%; height: auto; display: block; border-top: 2px solid var(--edge); }
-.quote { font-size: 15px; color: var(--ink); background: var(--quote-bg); padding: 12px 14px; border-left: 4px solid var(--cyan); }
-
-/* ---------- specs ---------- */
-.specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.spec { border-top: 4px solid var(--edge); padding-top: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.spec h3 { font-size: 20px; }
-.spec ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.spec li { font-size: 15px; color: var(--muted); }
-.spec li b { color: var(--ink); font-weight: 600; }
-.yr { font-family: var(--mono); font-size: 12px; color: var(--orange); margin-right: 6px; font-variant-numeric: tabular-nums; }
-
-/* ---------- contact ---------- */
-.contact { margin-top: 72px; background: var(--orange); color: #fff; }
-.contact .wrap { padding-block: 48px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
-.contact h2 { font-size: clamp(30px, 4.4vw, 48px); }
-.contact .links { display: grid; gap: 8px; font-family: var(--mono); font-size: 15px; }
-.contact a { color: #fff; }
-.contact .mail { user-select: all; }
-footer .wrap { padding-block: 18px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-
-@media (max-width: 860px) {
-  .hero .wrap, .project, .project.flip, .xp, .specs { grid-template-columns: minmax(0, 1fr); }
-  .project.flip .monitor { order: 0; }
-  .hero .portrait { order: -1; justify-self: start; max-width: 320px; }
-  .clips { grid-template-columns: minmax(0, 1fr); max-width: 360px; }
-  .side .top { grid-template-columns: minmax(0, 1fr); }
-  .stamp { justify-self: start; }
+@media (max-width: 420px) {
+  .side { grid-template-columns: 112px minmax(0, 1fr); }
 }
 </style>
 </head>
 <body>
+<div class="page">
 
-<header class="topbar">
-  <div class="wrap">
-    <div class="brand"><i></i>DNT // ROBOT LEARNING</div>
-    <div class="right">
-    <nav class="nav" aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#multimodal">Vision + language</a>
-      <a href="#experience">Experience</a>
-      <a href="#awards">Awards</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color theme"><span class="sw"></span><span id="theme-label">Dark</span></button>
-    </div>
+<aside class="side">
+  <img class="photo" src="media/avatar.jpg" alt="Dinh Nhat Truong at his desk, giving two thumbs up" width="640" height="800">
+  <div class="name">
+    <h1>Dinh Nhat Truong</h1>
+    <div class="vi">Đinh Nhật Trường</div>
   </div>
-</header>
-
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <div class="tag">Unit profile · Ho Chi Minh City, Viet Nam</div>
-      <h1>Dinh Nhat <span>Truong</span></h1>
-      <p class="role"><b>Reinforcement Learning Engineer</b> for humanoid and legged robots</p>
-      <p class="lede">I train locomotion policies in simulation and take them to real robots: AMP-based humanoid walking, perceptive stair climbing, quadruped parkour, and the sim-to-sim and sim-to-real checks in between.</p>
-      <dl class="status">
-        <div><dt>STATUS</dt><dd><span class="dot"></span>RL Engineer at VinRobotics</dd></div>
-        <div><dt>FOCUS</dt><dd>Humanoid locomotion · robot perception</dd></div>
-        <div><dt>STACK</dt><dd>PyTorch · IsaacLab · MuJoCo · ROS 2</dd></div>
-      </dl>
-      <div class="cta">
-        <a class="btn primary" href="#projects">See projects</a>
-        <a class="btn" href="https://github.com/truong04" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/%C4%91inh-tr%C6%B0%E1%BB%9Dng-b7315b226/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </div>
-    <div class="monitor portrait">
-      <div class="bar"><span><b>CAM-01</b> · operator</span><span class="rec">● ONLINE</span></div>
-      <img src="media/avatar.jpg" alt="Dinh Nhat Truong at his desk, giving two thumbs up" width="640" height="800">
-    </div>
-  </div>
-</div>
+  <p class="role">Reinforcement Learning Engineer, VinRobotics<span>B.Sc. Computer Science, UIT, VNU-HCM</span></p>
+  <ul class="links">
+    <li class="cv"><a href="cv.pdf" target="_blank" rel="noopener">Curriculum Vitae</a></li>
+    <li><a href="#contact">Email</a></li>
+    <li><a href="https://www.linkedin.com/in/%C4%91inh-tr%C6%B0%E1%BB%9Dng-b7315b226/" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://github.com/truong04" target="_blank" rel="noopener">GitHub</a></li>
+  </ul>
+  <nav aria-label="Sections">
+    <ul class="toc">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#vision-language">Vision + language</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#awards">Awards</a></li>
+    </ul>
+  </nav>
+  <button class="theme" id="theme-toggle" type="button">Dark mode</button>
+</aside>
 
 <main>
-<section id="projects">
-  <div class="wrap">
-    <div class="head">
-      <h2>Robot <em>projects</em></h2>
-      <span class="tag">3 builds · sim + real robots</span>
+  <section id="about">
+    <h2>About</h2>
+    <div class="prose">
+      <p>I train locomotion policies for <span class="mark">humanoid and legged robots</span> in simulation and take them to real hardware.</p>
+      <p>At VinRobotics I work on humanoid locomotion: Adversarial Motion Prior (AMP) variants, a perceptive stair-climbing pipeline reproduced from a recent paper, and the sim-to-sim and sim-to-real checks before a policy runs on the real robot.</p>
+      <p>Before that, at VNX Robotics, I worked on quadruped parkour and depth-camera perception. I studied Computer Science at the University of Information Technology, VNU-HCM, where I worked on multimodal retrieval and NLP.</p>
     </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
 
     <article class="project">
-      <div class="monitor">
-        <div class="bar"><span><b>CAM-02</b> · MuJoCo sim2sim</span><span>53 s</span></div>
-        <video src="media/gti.mp4" poster="media/gti.jpg" controls muted loop playsinline preload="metadata" aria-label="GTI reproduction: humanoid walking up and down stairs"></video>
-      </div>
-      <div class="txt">
-        <div class="where">VinRobotics · 2026</div>
-        <h3>Perceptive humanoid on stairs (GTI reproduction)</h3>
-        <p>I reproduced the GTI paper to understand how a humanoid can use perception to walk over terrain. A motion generator reads the depth camera and plans the next steps, and an RL tracking policy follows that plan. The red points in the video are what the robot senses around its feet.</p>
-        <p>The next step is to bring the same pipeline to the VinRobotics humanoid.</p>
-        <div class="chips"><span class="chip o">Depth perception</span><span class="chip">Motion tracking RL</span><span class="chip">Sim-to-sim</span><span class="chip c">Unitree G1</span></div>
-      </div>
-    </article>
-
-    <article class="project flip">
-      <div class="monitor">
-        <div class="bar"><span><b>CAM-03</b> · quadruped · depth camera</span><span>43 s</span></div>
-        <video src="media/parkour.mp4" poster="media/parkour.jpg" controls muted loop playsinline preload="metadata" aria-label="Quadruped robot crossing boxes and bumps using its depth camera"></video>
-      </div>
-      <div class="txt">
-        <div class="where">VNX Robotics · 2025 – 2026</div>
-        <h3>Quadruped perception: parkour + gait control</h3>
-        <p>The goal was to give the VNX quadruped robot perception. Together with one other engineer, I reproduced Extreme Parkour and combined it with Walk These Ways, so the robot sees the terrain ahead with its depth camera and still follows gait commands.</p>
-        <p>The work covered multi-module network design, reward shaping to remove conflicting objectives, and observation design for sim-to-real transfer.</p>
-        <div class="chips"><span class="chip o">Depth camera</span><span class="chip">Parkour RL</span><span class="chip">Reward shaping</span><span class="chip c">Sim-to-real</span></div>
-        <p class="credit">Built on <a href="https://extreme-parkour.github.io/" target="_blank" rel="noopener">Extreme Parkour</a> (Cheng, Shi, Agarwal, Pathak, 2023) and <a href="https://gmargo11.github.io/walk-these-ways/" target="_blank" rel="noopener">Walk These Ways</a> (Margolis, Agrawal, 2022).</p>
-      </div>
+      <video src="media/gti.mp4" poster="media/gti.jpg" controls muted loop playsinline preload="metadata" aria-label="Simulated humanoid robot walking up and down stairs using its depth camera"></video>
+      <h3>Perceptive humanoid on stairs (GTI reproduction)</h3>
+      <div class="meta">VinRobotics · 2026</div>
+      <p>I reproduced the GTI paper to understand how a humanoid can use perception to walk over terrain. A motion generator reads the depth camera and plans the next steps, and an RL tracking policy follows that plan. The red points are what the robot senses around its feet. The next step is to bring the pipeline to the VinRobotics humanoid.</p>
+      <div class="tags">Depth perception · motion tracking RL · sim-to-sim · Unitree G1</div>
     </article>
 
     <article class="project">
-      <div class="monitor">
-        <div class="bar"><span><b>CAM-04</b> · turtlesim · ROS 2</span><span>37 s</span></div>
-        <video src="media/ros2.mp4" poster="media/ros2.jpg" controls muted loop playsinline preload="metadata" aria-label="ROS 2 turtlesim: one turtle chasing and catching other turtles"></video>
-      </div>
-      <div class="txt">
-        <div class="where">Course project · ROS 2</div>
-        <h3>Turtle catches turtle</h3>
-        <p>My final project for the ROS 2 Beginner course by Edouard Renard: a turtle chasing the other turtles. I used it to learn publishers and subscribers, topics, client-server services, custom messages, parameters, some C++, and how a real ROS 2 project is organized.</p>
-        <p class="bug"><b>BUG LOG</b>The turtle kept spinning around its target because the velocity overshot, even after it reached the goal. I fixed it by slowing the command velocity as the turtle gets closer.</p>
-        <div class="chips"><span class="chip">Topics</span><span class="chip">Services</span><span class="chip">Custom msgs</span><span class="chip c">Python + C++</span></div>
-      </div>
+      <video src="media/parkour.mp4" poster="media/parkour.jpg" controls muted loop playsinline preload="metadata" aria-label="Quadruped robot crossing boxes and bumps using its depth camera"></video>
+      <h3>Quadruped perception: parkour and gait control</h3>
+      <div class="meta">VNX Robotics · 2025 – 2026 · with one other engineer</div>
+      <p>The goal was to give the VNX quadruped perception. We reproduced Extreme Parkour and combined it with Walk These Ways, so the robot sees the terrain ahead with its depth camera and still follows gait commands. The work covered multi-module network design, reward shaping to remove conflicting objectives, and observation design for sim-to-real transfer.</p>
+      <p class="credit">Built on <a href="https://extreme-parkour.github.io/" target="_blank" rel="noopener">Extreme Parkour</a> (Cheng, Shi, Agarwal, Pathak, 2023) and <a href="https://gmargo11.github.io/walk-these-ways/" target="_blank" rel="noopener">Walk These Ways</a> (Margolis, Agrawal, 2022).</p>
     </article>
-  </div>
-</section>
-
-<section id="multimodal">
-  <div class="wrap">
-    <div class="head">
-      <h2>Vision <em>+ language</em></h2>
-      <span class="tag">From multimodal retrieval to VLA</span>
-    </div>
 
     <article class="project">
-      <div class="monitor">
-        <div class="bar"><span><b>CAM-05</b> · text → video search</span><span>2 min 19 s</span></div>
-        <video src="media/aic_search.mp4" poster="media/aic_search.jpg" controls muted loop playsinline preload="metadata" aria-label="Demo of a search page that finds news video keyframes from a Vietnamese text description"></video>
-      </div>
-      <div class="txt">
-        <div class="where">AI Challenge HCMC 2024 · SoICT 2024 paper</div>
-        <h3>Multimodal video event search</h3>
-        <p>Our team BrainyBots built a search engine over a large archive of news videos. You describe a scene in Vietnamese and it returns the matching keyframes. The search matches the description against the keyframes, and on-screen text from OCR and generated image captions narrow the results. In the demo, the query describes three cars and an airport sign, and "NANTES" filters by the text on the sign.</p>
-        <p>I fine-tuned PaddleOCR on the Vintext scene-text dataset, generated text descriptions of the keyframes, and wrote the pipeline that processes the keyframes at scale.</p>
-        <p class="credit">Linking images and language is also the first step of a VLA model, which adds actions on top. That is why I went on to try one below.</p>
-        <div class="chips"><span class="chip o">Vision-language</span><span class="chip">OCR</span><span class="chip">Image captioning</span><span class="chip c">LLM</span></div>
-        <p><a href="https://easychair.org/publications/preprint/dfqX/open" target="_blank" rel="noopener">Read the paper</a> · <a href="https://github.com/truong04/AIC_2024_BrainyBots" target="_blank" rel="noopener">Code on GitHub</a> · Encouragement award, AI Challenge 2024</p>
-      </div>
+      <video src="media/ros2.mp4" poster="media/ros2.jpg" controls muted loop playsinline preload="metadata" aria-label="ROS 2 turtlesim: one turtle chasing and catching other turtles"></video>
+      <h3>Turtle catches turtle (ROS 2)</h3>
+      <div class="meta">Course project · ROS 2 Beginner by Edouard Renard</div>
+      <p>A turtle that chases and catches the other turtles. I built it to learn publishers and subscribers, topics, client-server services, custom messages, parameters, some C++, and how a real ROS 2 project is organized.</p>
+      <p class="bug"><b>Bug I hit:</b> the turtle kept circling its target because the velocity overshot, even after it reached the goal. Slowing the command velocity as it gets closer fixed it.</p>
+    </article>
+  </section>
+
+  <section id="vision-language">
+    <h2>Vision + language</h2>
+
+    <article class="project">
+      <video src="media/aic_search.mp4" poster="media/aic_search.jpg" controls muted loop playsinline preload="metadata" aria-label="Search page that finds news video keyframes from a Vietnamese text description"></video>
+      <h3>Multimodal video event search</h3>
+      <div class="meta">AI Challenge HCMC 2024 · SoICT 2024 · team BrainyBots</div>
+      <p>A search engine over a large archive of news videos: describe a scene in Vietnamese and it returns the matching keyframes. On-screen text from OCR and generated image captions narrow the results. In the demo, "NANTES" filters by the text on an airport sign. I fine-tuned PaddleOCR on the Vintext dataset, generated keyframe descriptions, and wrote the keyframe processing pipeline.</p>
+      <p class="credit"><a href="https://easychair.org/publications/preprint/dfqX/open" target="_blank" rel="noopener">Paper</a> · <a href="https://github.com/truong04/AIC_2024_BrainyBots" target="_blank" rel="noopener">Code</a> · Encouragement award, AI Challenge 2024</p>
     </article>
 
-    <div class="side">
-      <div class="top">
-        <div>
-          <div class="tag">Side study · outside locomotion</div>
-          <h3>Trying a Vision-Language-Action model</h3>
-        </div>
-        <span class="stamp">NOT MY MODEL · CREDITED</span>
-      </div>
-      <p>To see what a VLA model actually does, I ran the pretrained SmolVLA checkpoint on the LIBERO-Spatial benchmark: the robot gets a camera image and a sentence, and outputs arm actions. In my run it succeeded in 29 of 50 episodes (58%). The clips are three successful episodes.</p>
+    <article class="project">
+      <h3>Trying a Vision-Language-Action model</h3>
+      <div class="meta">Side study</div>
+      <p>Linking images and language is also the first step of a VLA model, which adds robot actions on top. To see one in practice, I ran the pretrained SmolVLA checkpoint on the LIBERO-Spatial benchmark. In my run it succeeded in 29 of 50 episodes (58%). Below are three successful episodes.</p>
       <div class="clips">
-        <figure class="clip">
+        <figure>
           <video src="media/vla_0.mp4" poster="media/vla_0.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Robot arm placing a black bowl on a plate"></video>
-          <figcaption><b>SUCCESS</b>"pick up the black bowl between the plate and the ramekin and place it on the plate"</figcaption>
+          <figcaption>"pick up the black bowl between the plate and the ramekin and place it on the plate"</figcaption>
         </figure>
-        <figure class="clip">
-          <video src="media/vla_3.mp4" poster="media/vla_3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Robot arm placing a black bowl from a cookie box onto a plate"></video>
-          <figcaption><b>SUCCESS</b>"pick up the black bowl on the cookie box and place it on the plate"</figcaption>
+        <figure>
+          <video src="media/vla_3.mp4" poster="media/vla_3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Robot arm moving a black bowl from a cookie box onto a plate"></video>
+          <figcaption>"pick up the black bowl on the cookie box and place it on the plate"</figcaption>
         </figure>
-        <figure class="clip">
-          <video src="media/vla_9.mp4" poster="media/vla_9.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Robot arm placing a black bowl from a wooden cabinet onto a plate"></video>
-          <figcaption><b>SUCCESS</b>"pick up the black bowl on the wooden cabinet and place it on the plate"</figcaption>
+        <figure>
+          <video src="media/vla_9.mp4" poster="media/vla_9.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Robot arm moving a black bowl from a wooden cabinet onto a plate"></video>
+          <figcaption>"pick up the black bowl on the wooden cabinet and place it on the plate"</figcaption>
         </figure>
       </div>
-      <p class="credit">Code and checkpoint: <a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener">LeRobot</a> by Hugging Face. Model: <a href="https://huggingface.co/lerobot/smolvla_libero" target="_blank" rel="noopener">SmolVLA</a> (Shukor et al., 2025). Benchmark: <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a> (Liu et al., 2023). I only ran the evaluation.</p>
-    </div>
-  </div>
-</section>
+      <p class="credit">Not my model. Code and checkpoint: <a href="https://github.com/huggingface/lerobot" target="_blank" rel="noopener">LeRobot</a> by Hugging Face. Model: <a href="https://huggingface.co/lerobot/smolvla_libero" target="_blank" rel="noopener">SmolVLA</a> (Shukor et al., 2025). Benchmark: <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a> (Liu et al., 2023). I only ran the evaluation.</p>
+    </article>
+  </section>
 
-<section id="experience">
-  <div class="wrap">
-    <div class="head">
-      <h2>Experience</h2>
-      <span class="tag">Oct 2025 → now</span>
-    </div>
+  <section id="experience">
+    <h2>Experience</h2>
     <div class="xp">
-      <article class="job">
-        <div class="band"></div>
-        <div class="in">
-          <div class="tag">Ha Noi, Viet Nam</div>
-          <h3>VinRobotics</h3>
-          <div class="when">RL Intern, May – Oct 2026 → RL Engineer, Nov 2026 – now</div>
-          <ul>
-            <li>Designed and tuned Adversarial Motion Prior (AMP) variants, rewards and training configs for humanoid locomotion.</li>
-            <li>Reproduced a humanoid terrain-perception paper and adapted it to the VinRobotics humanoid.</li>
-            <li>Ran sim-to-sim and sim-to-real validation before deployment.</li>
-            <li>Deployed and operated trained policies on real humanoid robots.</li>
-          </ul>
-        </div>
+      <div class="job">
+        <div class="head"><h3>VinRobotics</h3><span class="when">May 2026 – now · Ha Noi</span></div>
+        <div class="meta">RL Intern (May – Oct 2026), then RL Engineer (Nov 2026 – now)</div>
+        <ul>
+          <li>Designed and tuned AMP variants, rewards and training configs for humanoid locomotion.</li>
+          <li>Reproduced a humanoid terrain-perception paper and adapted it to the VinRobotics humanoid.</li>
+          <li>Ran sim-to-sim and sim-to-real validation, and deployed policies on real humanoid robots.</li>
+        </ul>
         <figure>
           <img src="media/vinrobotics_team.jpg" alt="The VinRobotics team posing with a humanoid robot in the lab" loading="lazy" width="1280" height="960">
           <figcaption>The VinRobotics team with our humanoid. A few teammates are missing from this photo.</figcaption>
         </figure>
-      </article>
-      <article class="job vnx">
-        <div class="band"></div>
-        <div class="in">
-          <div class="tag">Ho Chi Minh City, Viet Nam</div>
-          <h3>VNX Robotics</h3>
-          <div class="when">RL Intern, Oct 2025 – Apr 2026</div>
-          <ul>
-            <li>Reproduced and adapted RL frameworks for legged robots: extreme parkour and world-model-based perception.</li>
-            <li>Designed multi-module networks and tuned multi-objective rewards for stable learning.</li>
-            <li>Refined reward shaping and observations for agile sim-to-real locomotion.</li>
-          </ul>
-          <p class="quote">"Big thanks to all the RL discussions: policy, math, pipeline optimization, behavior tuning. I loved this field so much that I got myself a PC with an RTX 5070 Ti to keep exploring IsaacLab." Thank you to the MCS team.</p>
-        </div>
-        <img src="media/vnx.jpg" alt="The VNX Robotics team together in the office" loading="lazy">
-      </article>
+      </div>
+      <div class="job">
+        <div class="head"><h3>VNX Robotics</h3><span class="when">Oct 2025 – Apr 2026 · Ho Chi Minh City</span></div>
+        <div class="meta">RL Intern</div>
+        <ul>
+          <li>Reproduced and adapted RL frameworks for legged robots: extreme parkour and world-model-based perception.</li>
+          <li>Designed multi-module networks and tuned multi-objective rewards for stable learning.</li>
+          <li>Refined reward shaping and observations for agile sim-to-real locomotion.</li>
+        </ul>
+        <p class="quote">"Big thanks to all the RL discussions: policy, math, pipeline optimization, behavior tuning. I loved this field so much that I got myself a PC with an RTX 5070 Ti to keep exploring IsaacLab." Thank you to the MCS team.</p>
+        <figure>
+          <img src="media/vnx.jpg" alt="The VNX Robotics team together in the office" loading="lazy" width="1280" height="960">
+          <figcaption>The VNX Robotics team.</figcaption>
+        </figure>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="awards">
-  <div class="wrap">
-    <div class="head">
-      <h2>Spec sheet</h2>
-      <span class="tag">Education · awards · skills</span>
-    </div>
-    <div class="specs">
-      <div class="spec">
-        <h3>Education</h3>
-        <ul>
-          <li><b>B.Sc. Computer Science</b><br>University of Information Technology, VNU-HCM. GPA 3.2 / 4.0</li>
-          <li><b>All in One: Data Science &amp; AI course</b> (2023)<br>Machine learning, computer vision, NLP</li>
-        </ul>
-      </div>
-      <div class="spec">
-        <h3>Awards &amp; publication</h3>
-        <ul>
-          <li><span class="yr">2025</span><b>1st rank</b>, Semantic Parsing, VLSP 2025</li>
-          <li><span class="yr">2025</span><b>3rd rank</b>, Temporal-QA, VLSP 2025</li>
-          <li><span class="yr">2025</span><b>Encouragement award</b>, Image Classification, OAI HCMC</li>
-          <li><span class="yr">2024</span><b>Encouragement award</b>, Image Retrieval, AI Challenge HCMC</li>
-          <li><span class="yr">2024</span><a href="https://easychair.org/publications/preprint/dfqX/open" target="_blank" rel="noopener">"Transforming Video Search: Leveraging Multimodal Techniques and LLMs for Optimal Retrieval"</a>, SoICT 2024</li>
-        </ul>
-      </div>
-      <div class="spec">
-        <h3>Skills</h3>
-        <ul>
-          <li><b>Robot learning:</b> PPO, AMP, reward design, sim-to-sim, sim-to-real</li>
-          <li><b>Tools:</b> Python, PyTorch, IsaacLab, MuJoCo, ROS 2, Linux, Git</li>
-          <li><b>Engineering:</b> Docker, Kubernetes, Jenkins, FastAPI</li>
-          <li><b>Languages:</b> Vietnamese (native), English (IELTS)</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+  <section id="awards">
+    <h2>Awards &amp; publication</h2>
+    <ul class="list">
+      <li><span class="yr">2025</span><span>1st rank, Semantic Parsing, VLSP 2025</span></li>
+      <li><span class="yr">2025</span><span>3rd rank, Temporal-QA, VLSP 2025</span></li>
+      <li><span class="yr">2025</span><span>Encouragement award, Image Classification, OAI HCMC</span></li>
+      <li><span class="yr">2024</span><span>Encouragement award, Image Retrieval, AI Challenge HCMC</span></li>
+      <li><span class="yr">2024</span><span><a href="https://easychair.org/publications/preprint/dfqX/open" target="_blank" rel="noopener">Transforming Video Search: Leveraging Multimodal Techniques and LLMs for Optimal Retrieval</a>, SoICT 2024</span></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="prose">Email <span class="mark" style="user-select: all;">truongtk2004@gmail.com</span>, or find me on <a href="https://www.linkedin.com/in/%C4%91inh-tr%C6%B0%E1%BB%9Dng-b7315b226/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/truong04" target="_blank" rel="noopener">GitHub</a>.</p>
+  </section>
 </main>
 
-<div class="contact" id="contact">
-  <div class="wrap">
-    <h2>Let's build robots that walk.</h2>
-    <div class="links">
-      <span class="mail">truongtk2004@gmail.com</span>
-      <a href="https://github.com/truong04" target="_blank" rel="noopener">github.com/truong04</a>
-      <a href="https://www.linkedin.com/in/%C4%91inh-tr%C6%B0%E1%BB%9Dng-b7315b226/" target="_blank" rel="noopener">LinkedIn · Đinh Trường</a>
-    </div>
-  </div>
+<footer>© 2026 Dinh Nhat Truong · Third-party work is credited where it appears.</footer>
 </div>
-<footer><div class="wrap">© 2026 Dinh Nhat Truong · Third-party projects are credited where they appear.</div></footer>
+
 <script>
 (function () {
-  var root = document.documentElement, btn = document.getElementById('theme-toggle'), label = document.getElementById('theme-label');
+  var root = document.documentElement, btn = document.getElementById('theme-toggle');
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  function saved() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
   function current() { return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
-  function sync() { var d = current() === 'dark'; label.textContent = d ? 'Light' : 'Dark'; btn.setAttribute('aria-pressed', String(d)); }
-  var t = saved(); if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t);
+  function sync() { btn.textContent = current() === 'dark' ? 'Light mode' : 'Dark mode'; }
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t); } catch (e) {}
   btn.addEventListener('click', function () {
     var next = current() === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
